@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-background: #050508;
+  --color-surface: #0a0a0f;
+  --color-surface-hover: #15151e;
+  --color-surface-container: #0e0e14;
+  --color-surface-container-high: #1c1c26;
+  --color-border: rgba(0, 240, 255, 0.15);
+  
+  --color-primary: #00f0ff;
+  --color-primary-dim: #00dbe9;
+  --color-secondary: #b287ff;
+  --color-secondary-dim: #8e48ff;
+  --color-error: #ff5252;
+  --color-error-dim: #d7383b;
+  --color-magenta: #b287ff; /* mapped to secondary for compatibility */
+  --color-amber: #ffd47b;
+  --color-cyan: #00f0ff;
+  
+  --color-text-primary: #e4e1ea;
+  --color-text-secondary: #8caab0;
+  --color-text-muted: #4a5a5c;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-body antialiased selection:bg-primary/30 selection:text-primary overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.05), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(178, 135, 255, 0.05), transparent 40%);
+    background-attachment: fixed;
+    overflow: hidden; /* Let the app shell handle scrolling */
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-size: 50px 50px;
+    background-image: 
+      linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(50px); }
+  }
+
+  .glass-panel {
+    @apply bg-surface/60 backdrop-blur-[40px] border border-primary/10 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] transition-all duration-500;
+  }
+  .glass-panel:hover {
+    @apply border-primary/40 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7),0_0_25px_-5px_rgba(0,240,255,0.15)];
+  }
+
+  .chitin-panel {
+    @apply bg-surface-container/60 backdrop-blur-[25px] saturate-[180%] border border-primary/15 shadow-[0_20px_50px_rgba(0,222,236,0.05)];
+  }
+
+  .data-ribbon {
+    @apply bg-surface-container-high h-6 font-mono text-[10px] flex items-center px-3 uppercase tracking-[0.1em] text-text-secondary border-b border-border;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+  }
+
+  .liquid-bg {
+    background: radial-gradient(circle at 50% 50%, #0d131f 0%, #050508 100%);
+  }
+
+  .light-node {
+    @apply absolute rounded-full blur-[80px] pointer-events-none;
+    background: radial-gradient(circle, rgba(0,240,255,0.08) 0%, transparent 70%);
+  }
+
+  .biolume-pulse {
+    animation: pulse-cyan 4s ease-in-out infinite;
+  }
+
+  .liquid-hover {
+    @apply transition-all duration-300;
+  }
+  .liquid-hover:hover {
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0.05) 0%, rgba(0, 240, 255, 0.1) 50%, rgba(0, 240, 255, 0.05) 100%);
+    box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.05);
+  }
+
+  .scanlines {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0, 240, 255, 0.02) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-primary/20 rounded-full;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/40;
+  }
+
+  @keyframes pulse-cyan {
+    0%, 100% { text-shadow: 0 0 8px rgba(0, 240, 255, 0.3); box-shadow: 0 0 15px rgba(0, 240, 255, 0.1); }
+    50% { text-shadow: 0 0 20px rgba(0, 240, 255, 0.7); box-shadow: 0 0 30px rgba(0, 240, 255, 0.3); }
+  }
+
+  /* Keep old classes for backward compatibility while migrating */
+  .text-glow-cyan { @apply text-primary; text-shadow: 0 0 15px rgba(0, 240, 255, 0.5); }
+  .text-glow-magenta { @apply text-secondary; text-shadow: 0 0 15px rgba(178, 135, 255, 0.5); }
+  .text-glow-amber { @apply text-amber; text-shadow: 0 0 15px rgba(255, 212, 123, 0.5); }
+  .neon-border-cyan { @apply border border-primary/40 shadow-[0_0_20px_rgba(0,240,255,0.2)] hover:shadow-[0_0_35px_rgba(0,240,255,0.4)] hover:border-primary/70 transition-all duration-500; }
+  .glass-card {
+    @apply bg-surface/60 backdrop-blur-[40px] border border-primary/10 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] transition-all duration-500;
+  }
+  .glass-card:hover {
+    @apply border-primary/40 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7),0_0_25px_-5px_rgba(0,240,255,0.15)];
+  }
+}
